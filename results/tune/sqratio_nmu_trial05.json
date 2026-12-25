@@ -1,0 +1,17 @@
+{
+ "task": "sqratio",
+ "arm": "nmu",
+ "trial": 5,
+ "cfg": {
+  "lr": 0.0923340895866746,
+  "wd": 2.795852870808577e-05,
+  "third": 0.009008821059829385
+ },
+ "val_nrmse": 0.2669869065284729,
+ "interp_nrmse": 0.27134162187576294,
+ "extrap_nrmse": 3.474458932876587,
+ "recovered": false,
+ "train_seconds": 6.062582697995822,
+ "diverged": false,
+ "loss": -0.5735100366199438
+}

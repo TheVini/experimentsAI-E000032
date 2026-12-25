@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this experiment, please cite it as below."
+title: "E000032: Product units with ternary exponents: readable formulas without loss? (synthetic formulas, ternary against dense exponents, NMU and MLP)"
+type: dataset
+authors:
+  - family-names: "Gomes de Barros"
+    given-names: "Vinicius"
+    orcid: "https://orcid.org/0009-0008-5124-9603"
+version: "1.0.0"
+date-released: "2026-12-25"
+license: CC-BY-4.0
+repository-code: "https://github.com/TheVini/experimentsAI-E000032"
+identifiers:
+  - type: url
+    value: "https://huggingface.co/spaces/Vigomba/experimentsAI"
+    description: "Hugging Face Space listing all published experiments"
+abstract: "Product units compute exp(sum a_i log x_i); with exponents restricted to {-1, 0, +1} they are readable formulas, and we found no ternary-exponent version in the literature (the NMU cannot divide, the NPU uses real exponents). On noise-free synthetic formulas with five inputs (x1x2x3, x1x2/x3, x1/(x2x3) and the non-representable control x1^2/x2), 12 independent tuning trials per arm, 10 seeds with a new data draw each, and extrapolation test inputs outside the training range, ternary exponents trained with a straight-through estimator extrapolate 10^4 to 10^5 times better than dense exponents (extrapolation nRMSE ratio 8.5e-5, 1.1e-5, 9.9e-6; Holm p < 0.0001). The pre-registered criterion of exact recovery in at least 8 of 10 seeds is not met (2, 1, 1 of 10) because the formula is copied into several units; post hoc, 8, 10 and 10 of 10 seeds reach extrapolation nRMSE below 1e-3. On the non-representable control, ternary exponents fail."
+keywords:
+  - "product units"
+  - "ternary exponents"
+  - "formula recovery"
+  - "extrapolation"

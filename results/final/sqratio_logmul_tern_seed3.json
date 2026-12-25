@@ -1,0 +1,17 @@
+{
+ "task": "sqratio",
+ "arm": "logmul_tern",
+ "seed": 3,
+ "cfg": {
+  "lr": 0.05025037971085918,
+  "wd": 0.008587168440363174,
+  "third": 0.9395280042735029
+ },
+ "val_nrmse": 0.1849324256181717,
+ "interp_nrmse": 0.1795933097600937,
+ "extrap_nrmse": 0.7164919972419739,
+ "recovered": false,
+ "train_seconds": 2.6205645769950934,
+ "diverged": false,
+ "loss": -0.14478865603155025
+}

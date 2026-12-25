@@ -1,0 +1,7 @@
+arm: logmul_tern
+lr: 0.05025037971085918
+mean_log_val_nrmse: -1.8659995150915345
+task: sqratio
+third: 0.9395280042735029
+trial: 0
+wd: 0.008587168440363174

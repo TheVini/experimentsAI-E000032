@@ -1,0 +1,16 @@
+[project]
+name = "e032-ternary-exponent-product-units"
+version = "0.1.0"
+description = "ExperimentsAI E000032: product units with ternary exponents"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch",
+    "torchvision",
+    "numpy",
+    "scipy",
+    "pyyaml",
+    "matplotlib",
+]
+
+[tool.uv]
+package = false

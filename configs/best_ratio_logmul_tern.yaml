@@ -1,0 +1,7 @@
+arm: logmul_tern
+lr: 0.07542715513121204
+mean_log_val_nrmse: -15.846761204064515
+task: ratio
+third: 0.09093016661722698
+trial: 5
+wd: 1.6467327292712632e-06

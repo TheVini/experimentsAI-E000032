@@ -1,0 +1,17 @@
+{
+ "task": "ratio",
+ "arm": "logmul_tern",
+ "seed": 1,
+ "cfg": {
+  "lr": 0.07542715513121204,
+  "wd": 1.6467327292712632e-06,
+  "third": 0.09093016661722698
+ },
+ "val_nrmse": 1.3161934475647286e-07,
+ "interp_nrmse": 1.4701927852911467e-07,
+ "extrap_nrmse": 2.3881159449956613e-07,
+ "recovered": false,
+ "train_seconds": 2.6522028710023733,
+ "diverged": false,
+ "loss": -6.6219445916760735
+}

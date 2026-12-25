@@ -1,0 +1,178 @@
+id: E000032
+title: 'Product units with ternary exponents: readable formulas without loss? (synthetic formulas, ternary against dense exponents,
+  NMU and MLP)'
+slug: ternary-exponent-product-units
+status: concluded
+derived_from: E000019
+techniques:
+- product units (log-domain multiplication)
+- ternary exponents (straight-through)
+- neural multiplication unit (NMU)
+- extrapolation
+- exact formula recovery
+- equivalence testing (TOST)
+references:
+- title: Madsen, Johansen. Neural Arithmetic Units (NAU/NMU, arXiv:2001.05016), found in the 2026-12-25 search
+  url: https://arxiv.org/abs/2001.05016
+  reason: NMU multiplies subsets of inputs, extrapolates, but cannot divide
+- title: Heim, Pevny, Smidl. Neural Power Units (arXiv:2006.01681), found in the 2026-12-25 search
+  url: https://arxiv.org/abs/2006.01681
+  reason: power functions with learned real exponents, covers division
+- title: Mistry et al. Learning division with neural arithmetic (arXiv:2110.05177), found in the 2026-12-25 search
+  url: https://arxiv.org/abs/2110.05177
+  reason: robustly learning division remains a challenge; NRU and NMRU
+- title: E000019-r2 and E000052 (this repository)
+  url: https://github.com/TheVini/experimentsAI-E000019
+  reason: 'parents: log-domain multiplicative layers'
+fields:
+- interpretable models
+- symbolic regression
+- neural arithmetic
+hypothesis:
+  h1: On noise-free synthetic formulas that are products of inputs with exponents in {-1, 0, +1} (x1 x2 x3; x1 x2 / x3; x1
+    / (x2 x3); five inputs, two to three of them relevant), a product-unit layer with ternary exponents has an extrapolation
+    nRMSE (inputs in [2, 8], training in [0.5, 2]) that differs from the same layer with dense exponents by at least 10% (geometric
+    mean of the per-seed ratio, Holm over the 3 tasks, two-sided).
+  h0: 'Each ratio is equivalent within +-10% (TOST, alpha 0.05); a comparison that is neither a difference nor equivalent
+    is reported as inconclusive. Readability criterion fixed in advance (descriptive): the ternary layer recovers the exact
+    formula in at least 8 of 10 seeds on every one of the three tasks.'
+  preregistered_on: '2026-12-25'
+  preregistered_commit: c056ccd
+authors:
+- family-names: Gomes de Barros
+  given-names: Vinicius
+  orcid: https://orcid.org/0009-0008-5124-9603
+version: 1.0.0
+license:
+  code: MIT
+  text: CC-BY-4.0
+keywords:
+- product units
+- ternary exponents
+- formula recovery
+- extrapolation
+pros:
+- 'Ternary exponents recover the exact function on the three representable formulas: median extrapolation nRMSE 9e-7, 2e-7
+  and 2e-7 (training inputs in [0.5, 2], test inputs in [2, 8]), 10^4 to 10^5 times lower than dense exponents (ratios 8.5e-5,
+  1.1e-5, 9.9e-6; Holm p < 0.0001 for each, 10 seeds with a new data draw each)'
+- Post-hoc functional recovery (extrapolation nRMSE < 1e-3) is 8, 10 and 10 of 10 seeds for the ternary unit on the three
+  tasks, against 0 of 10 for dense exponents and 0 of 10 for the MLP on all three; the dense-exponent unit never becomes exact
+  (median 2-7e-2 outside the training range)
+- The straight-through ternary training finds the right integer exponents including negative ones (division) in every seed
+  of the two ratio tasks, where the NMU cannot (median extrapolation nRMSE 10.6 and 281)
+cons:
+- 'The pre-registered readability criterion is not met (exact recovery in 2, 1 and 1 of 10 seeds): the rule counts a formula
+  copied into several units as a failure, and a post-hoc diagnosis (results/diagnosis.md) shows the copies; a readable single
+  formula would need a pruning step not tested here'
+- 'Synthetic, noise-free, author-designed formulas with positive inputs: the result shows representability and trainability,
+  not behaviour on measured data; the tasks were chosen so that the ternary exponents can represent them'
+- The control formula x1^2/x2 is not representable and the ternary unit fails on it (extrapolation nRMSE 0.77); the best learning
+  rates of the logmul arms (0.055 to 0.084) are near the upper edge of the searched range (0.1)
+potential_benefits: A product-unit layer with ternary exponents can discover and extrapolate simple multiplicative laws with
+  division exactly, and the exponent matrix is readable; useful as a building block for formula-discovery networks if duplicated
+  units are pruned
+conclusion: 'H1 is supported by a very large margin, but the pre-registered readability criterion is not met. On the three
+  ternary-representable formulas the extrapolation nRMSE of the ternary-exponent product unit is 1e-5 to 1e-4 of that of the
+  dense-exponent unit (ratios 8.5e-5, 1.1e-5 and 9.9e-6; Holm p < 0.0001 for each; 10 seeds, a new data draw per seed): median
+  9e-7, 2e-7 and 2e-7 against 6.6e-2, 3.2e-2 and 2.0e-2. The criterion ''exact recovery of the formula in at least 8 of 10
+  seeds'' as defined is not met (2, 1 and 1 of 10) because the network spreads the formula over several identical units, which
+  the 5%-contribution rule counts as a failure; a post-hoc count of seeds with extrapolation nRMSE below 1e-3 gives 8, 10
+  and 10 of 10 (not pre-registered). On the control formula x1^2/x2, which a ternary exponent cannot represent, the ternary
+  unit fails (median extrapolation nRMSE 0.77 against 0.022 for dense exponents), and the NMU, which cannot divide, fails
+  on both ratio tasks, as designed.'
+abstract: Product units compute exp(sum a_i log x_i); with exponents restricted to {-1, 0, +1} they are readable formulas,
+  and we found no ternary-exponent version in the literature (the NMU cannot divide, the NPU uses real exponents). On noise-free
+  synthetic formulas with five inputs (x1x2x3, x1x2/x3, x1/(x2x3) and the non-representable control x1^2/x2), 12 independent
+  tuning trials per arm, 10 seeds with a new data draw each, and extrapolation test inputs outside the training range, ternary
+  exponents trained with a straight-through estimator extrapolate 10^4 to 10^5 times better than dense exponents (extrapolation
+  nRMSE ratio 8.5e-5, 1.1e-5, 9.9e-6; Holm p < 0.0001). The pre-registered criterion of exact recovery in at least 8 of 10
+  seeds is not met (2, 1, 1 of 10) because the formula is copied into several units; post hoc, 8, 10 and 10 of 10 seeds reach
+  extrapolation nRMSE below 1e-3. On the non-representable control, ternary exponents fail.
+concluded_on: '2026-12-25'
+findings:
+- id: F-134
+  kind: positive
+  statement: 'Product unit with ternary exponents (straight-through) against the same unit with dense exponents, noise-free
+    synthetic formulas x1x2x3, x1x2/x3 and x1/(x2x3) (5 inputs, training inputs in [0.5, 2], extrapolation inputs in [2, 8],
+    10 seeds with a new data draw each, 12 independent tuning trials per arm): extrapolation nRMSE ratio ternary/dense 8.5e-5
+    (95% CI [5.7e-6, 1.3e-3]), 1.1e-5 ([5.3e-6, 2.2e-5]) and 9.9e-6 ([4.5e-6, 2.2e-5]), Holm p < 0.0001 for each; median extrapolation
+    nRMSE 9e-7, 2e-7, 2e-7 against 6.6e-2, 3.2e-2, 2.0e-2.'
+  leads_to: []
+  contradicted_by: []
+  supersedes: []
+- id: F-135
+  kind: negative
+  statement: 'The pre-registered readability criterion (exact recovery of the formula by the dominant unit, others under 5%
+    of its contribution, in at least 8 of 10 seeds on every representable task) is not met by the ternary unit: 2, 1 and 1
+    of 10; the post-hoc diagnosis shows the formula copied into 2-3 identical units with split readout weights (the function
+    is exact, extrapolation nRMSE < 1e-3 in 8, 10 and 10 of 10 seeds); the rule was too strict for a layer of 4 interchangeable
+    units.'
+  leads_to: []
+  contradicted_by: []
+  supersedes: []
+- id: F-136
+  kind: negative
+  statement: On the non-representable control x1^2/x2 the ternary-exponent unit fails (median extrapolation nRMSE 0.77 against
+    0.022 for dense exponents; interpolation nRMSE 145 times higher), and the NMU, which cannot divide, fails on x1x2/x3 and
+    x1/(x2x3) (median extrapolation nRMSE 10.6 and 281); the MLP on log inputs extrapolates poorly on all four (0.30 to 1.4);
+    exploratory, uncorrected.
+  leads_to: []
+  contradicted_by: []
+  supersedes: []
+ers:
+  conclusion:
+    date: '2026-12-25'
+    N: 2.5
+    E: 3.0
+    R: 3.0
+    trl: 3
+    A: 1.0
+    C: 2.5
+    justification:
+      N: 'The NMU multiplies but cannot divide (2001.05016), the NPU learns real exponents (2006.01681) and division remains
+        hard (2110.05177); the two 2026-12-25 searches (snippet-level) found no product unit with ternary exponents: a combination
+        not found, on author-designed synthetic formulas.'
+      E: 10 seeds per cell with a new data draw each and independent 12-trial tuning draws; the three confirmatory ratios
+        are 8.5e-5, 1.1e-5 and 9.9e-6 (Holm p < 0.0001); scored 3.0 because the effect is enormous but the data are synthetic
+        noise-free formulas built to be representable, and the pre-registered readability criterion was not met (2, 1 and
+        1 of 10 exact recoveries).
+      R: Pinned uv.lock, committed code, plan pushed before the first tuning run (commit c056ccd); one-command script; no
+        download (synthetic data); 0.5 h of summed run time (8 min wall) on one consumer GPU, run once without interruption;
+        the post-hoc diagnosis script re-trains 30 models and is not part of the run log; no clean-clone run and no third-party
+        reproduction.
+      T: 'TRL 3: laboratory comparison on synthetic formulas; no application.'
+      A: 'Practical gain: none yet; usable as a building block for readable formula discovery on clean positive data, which
+        is a narrow toy setting without measured data.'
+      C: Neural arithmetic units and symbolic-regression networks are an active but modest topic (NMU/NPU 2020-2021, a 2025
+        domain-mixed unit and several 2025-2026 symbolic-regression papers in the searches).
+    search_queries:
+    - neural multiplication unit NMU neural power unit NPU exact exponent learning division extrapolation arithmetic
+    - ternary exponents product unit interpretable formula discovery log-domain layer quantized exponents
+  last_commit:
+    date: '2026-12-25'
+    N: 2.5
+    E: 3.0
+    R: 3.0
+    trl: 3
+    A: 1.0
+    C: 2.5
+    justification:
+      N: 'The NMU multiplies but cannot divide (2001.05016), the NPU learns real exponents (2006.01681) and division remains
+        hard (2110.05177); the two 2026-12-25 searches (snippet-level) found no product unit with ternary exponents: a combination
+        not found, on author-designed synthetic formulas.'
+      E: 10 seeds per cell with a new data draw each and independent 12-trial tuning draws; the three confirmatory ratios
+        are 8.5e-5, 1.1e-5 and 9.9e-6 (Holm p < 0.0001); scored 3.0 because the effect is enormous but the data are synthetic
+        noise-free formulas built to be representable, and the pre-registered readability criterion was not met (2, 1 and
+        1 of 10 exact recoveries).
+      R: Pinned uv.lock, committed code, plan pushed before the first tuning run (commit c056ccd); one-command script; no
+        download (synthetic data); 0.5 h of summed run time (8 min wall) on one consumer GPU, run once without interruption;
+        the post-hoc diagnosis script re-trains 30 models and is not part of the run log; no clean-clone run and no third-party
+        reproduction.
+      T: 'TRL 3: laboratory comparison on synthetic formulas; no application.'
+      A: 'Practical gain: none yet; usable as a building block for readable formula discovery on clean positive data, which
+        is a narrow toy setting without measured data.'
+      C: Neural arithmetic units and symbolic-regression networks are an active but modest topic (NMU/NPU 2020-2021, a 2025
+        domain-mixed unit and several 2025-2026 symbolic-regression papers in the searches).
+    search_queries:
+    - neural multiplication unit NMU neural power unit NPU exact exponent learning division extrapolation arithmetic
+    - ternary exponents product unit interpretable formula discovery log-domain layer quantized exponents

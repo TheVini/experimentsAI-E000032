@@ -1,0 +1,17 @@
+{
+ "task": "prod3",
+ "arm": "logmul_tern",
+ "trial": 3,
+ "cfg": {
+  "lr": 0.009111831848543065,
+  "wd": 2.1784592422396885e-06,
+  "third": 0.0982291226286681
+ },
+ "val_nrmse": 4.0223491737378936e-07,
+ "interp_nrmse": 4.332237040216569e-07,
+ "extrap_nrmse": 6.990985070842726e-07,
+ "recovered": false,
+ "train_seconds": 2.7693489889934426,
+ "diverged": false,
+ "loss": -6.395520231689201
+}

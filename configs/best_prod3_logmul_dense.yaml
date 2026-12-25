@@ -1,0 +1,7 @@
+arm: logmul_dense
+lr: 0.06911853237195478
+mean_log_val_nrmse: -6.943265680487516
+task: prod3
+third: 0.22825857289768947
+trial: 10
+wd: 1.334201733616039e-05

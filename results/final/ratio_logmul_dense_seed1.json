@@ -1,0 +1,17 @@
+{
+ "task": "ratio",
+ "arm": "logmul_dense",
+ "seed": 1,
+ "cfg": {
+  "lr": 0.05507632636180306,
+  "wd": 4.236847135787684e-05,
+  "third": 0.17329836810746327
+ },
+ "val_nrmse": 0.0014205353800207376,
+ "interp_nrmse": 0.0014156820252537727,
+ "extrap_nrmse": 0.061757829040288925,
+ "recovered": false,
+ "train_seconds": 2.5099682209984167,
+ "diverged": false,
+ "loss": -1.2093079790647168
+}

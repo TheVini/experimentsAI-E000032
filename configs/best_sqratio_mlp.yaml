@@ -1,0 +1,7 @@
+arm: mlp
+lr: 0.07271963403458509
+mean_log_val_nrmse: -5.630810694544337
+task: sqratio
+third: 0.6884305532565804
+trial: 9
+wd: 2.1142573557320552e-06

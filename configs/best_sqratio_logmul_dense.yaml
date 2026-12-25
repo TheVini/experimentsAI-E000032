@@ -1,0 +1,7 @@
+arm: logmul_dense
+lr: 0.04578672634968807
+mean_log_val_nrmse: -6.335941587640519
+task: sqratio
+third: 0.17629081451551035
+trial: 7
+wd: 2.390089765957469e-05
